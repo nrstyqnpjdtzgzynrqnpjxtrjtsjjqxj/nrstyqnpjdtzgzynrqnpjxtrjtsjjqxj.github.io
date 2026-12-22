@@ -1,1 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>2413</title>
+  <style>
+    body {
+      background-color: #000000;
+      color: #00ff41;
+      font-family: 'Courier New', monospace;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    #gate {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+    .riddle {
+      font-size: 20px;
+      letter-spacing: 2px;
+      color: #00ff41;
+      text-shadow: 0 0 8px #00ff41;
+    }
+    input {
+      background: #0a0a0a;
+      border: 1px solid #00ff41;
+      color: #00ff41;
+      padding: 10px 15px;
+      font-size: 16px;
+      font-family: inherit;
+      text-align: center;
+      outline: none;
+    }
+    button {
+      background: #000000;
+      border: 1px solid #00ff41;
+      color: #00ff41;
+      padding: 8px 20px;
+      font-size: 16px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #00ff41;
+      color: #000000;
+    }
+    #error {
+      color: #ff2a2a;
+      font-size: 14px;
+      height: 18px;
+    }
+    #secret {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    img {
+      max-width: 90%;
+      max-height: 65vh;
+      border: 1px solid #00ff41;
+    }
+    .braille {
+      font-size: 24px;
+      letter-spacing: 4px;
+      color: #00ff41;
+      text-shadow: 0 0 10px #00ff41;
+      max-width: 650px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="gate">
+    <div class="riddle">Мелкое и мерзкое</div>
+    <input type="text" id="pass" placeholder="Ответ...">
+    <button onclick="check()">Войти</button>
+    <div id="error"></div>
+  </div>
+
+  <div id="secret">
+    <img src="icon.png">
+    <div class="braille">⠕⠝⠀⠏⠗⠊⠱⠑⠇⠀⠟⠞⠕⠃⠮⠀⠎⠏⠁⠎⠞⠊⠀⠝⠁⠎⠀⠕⠞⠀⠎⠍⠑⠗⠞⠊⠀⠊⠀⠛⠕⠇⠕⠙⠁</div>
+  </div>
+
+  <script>
+    function check() {
+      const val = document.getElementById('pass').value.trim().toLowerCase();
+      if (val === 'таракан') {
+        document.getElementById('gate').style.display = 'none';
+        document.getElementById('secret').style.display = 'flex';
+      } else {
+        document.getElementById('error').innerText = 'Неверно';
+      }
+    }
+    document.getElementById('pass').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') check();
+    });
+  </script>
+
+</body>
+</html>
 
